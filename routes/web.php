@@ -3,6 +3,11 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DemoController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\BrandController;
+use App\Http\Controllers\Admin\ProductController as AdminProductController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\PostController;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,6 +34,36 @@ Route::get('/demo2', [DemoController::class, 'index2']);
 Route::get('/demo3', [DemoController::class, 'index3']);
 Route::get('/demo4/{id}', [DemoController::class, 'index4']);
 Route::get('/demo5/{id?}', [DemoController::class, 'index5']);
+Route::get('/demo6/{param1}/{param2}', [DemoController::class, 'index6']);
 
 // Route Resource
 Route::resource('products', ProductController::class);
+
+// Lab 04 Routes
+Route::get('/admin/dashboard', function () {
+    return view('admin.dashboard');
+})->name('admin.home');
+
+Route::get('/test1', [AdminProductController::class, 'test1']);
+Route::get('/test2', [AdminProductController::class, 'test2']);
+
+// Admin Route Group
+Route::prefix('admin')->group(function () {
+    // Redirect /admin to the admin product index
+    Route::redirect('/', '/admin/product');
+    // Docs routes for admin
+    Route::get('docs/git', function () {
+        $content = file_get_contents(base_path('docs/git-guide.md'));
+        return view('admin.docs.show', ['title' => 'Git Guide', 'content' => $content]);
+    });
+
+    Route::get('docs/lab', function () {
+        $content = file_get_contents(base_path('docs/laravel-lab.md'));
+        return view('admin.docs.show', ['title' => 'Laravel Lab', 'content' => $content]);
+    });
+    Route::resource('category', CategoryController::class);
+    Route::resource('brand', BrandController::class);
+    Route::resource('product', AdminProductController::class);
+    Route::resource('user', UserController::class);
+    Route::resource('post', PostController::class);
+});
