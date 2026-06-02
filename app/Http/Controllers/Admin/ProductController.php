@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProductController extends Controller
 {
@@ -12,7 +13,22 @@ class ProductController extends Controller
      */
     public function index()
     {
-        return "Hiển thị danh sách sản phẩm";
+        $list = DB::table('products')
+            ->join('categories', 'products.cateid', '=', 'categories.cateid')
+            ->leftJoin('brands', 'products.brandid', '=', 'brands.id')
+            ->select(
+                'products.id',
+                'products.productname',
+                'products.price',
+                'products.image',
+                'products.status',
+                'categories.catename',
+                'brands.brandname'
+            )
+            ->orderBy('products.productname')
+            ->get();
+
+        return view('admin.products.index', compact('list'));
     }
 
     /**
@@ -70,7 +86,6 @@ class ProductController extends Controller
 
     public function test2()
     {
-        return redirect('/admin/dashboard');
+        return redirect('admin/dashboard');
     }
 }
-

@@ -48,9 +48,9 @@ Route::get('/test1', [AdminProductController::class, 'test1']);
 Route::get('/test2', [AdminProductController::class, 'test2']);
 
 // Admin Route Group
-Route::prefix('admin')->group(function () {
-    // Redirect /admin to the admin product index
-    Route::redirect('/', '/admin/product');
+Route::prefix('admin')->name('admin.')->group(function () {
+    // Redirect /admin to dashboard
+    Route::redirect('/', '/admin/dashboard');
     // Docs routes for admin
     Route::get('docs/git', function () {
         $content = file_get_contents(base_path('docs/git-guide.md'));
@@ -61,9 +61,11 @@ Route::prefix('admin')->group(function () {
         $content = file_get_contents(base_path('docs/laravel-lab.md'));
         return view('admin.docs.show', ['title' => 'Laravel Lab', 'content' => $content]);
     });
-    Route::resource('category', CategoryController::class);
-    Route::resource('brand', BrandController::class);
-    Route::resource('product', AdminProductController::class);
-    Route::resource('user', UserController::class);
-    Route::resource('post', PostController::class);
+
+    Route::resource('categories', CategoryController::class);
+    Route::resource('brands', BrandController::class);
+    Route::resource('products', AdminProductController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('posts', PostController::class);
 });
+

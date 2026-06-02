@@ -37,6 +37,13 @@ class DemoController extends Controller
     public function index5($id = null)
     {
         $data = "ABC";
+        dump($id);
         return view('demoindex5', compact('data', 'id'));
+    }
+
+    public function index6($param1, $param2)
+    {
+        $data = "ABC";
+        return view('demoindex6', compact('data', 'param1', 'param2'));
     }
 }
